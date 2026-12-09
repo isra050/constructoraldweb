@@ -1,0 +1,4 @@
+'use client';
+import Link from 'next/link';
+import {useState} from 'react';
+export function Header(){const [open,setOpen]=useState(false); return <header className="header"><Link href="/" aria-label="Constructora LD C.A. — inicio" className="brand"><span className="brand-lockup" aria-hidden="true"/></Link><button type="button" className="menu" onClick={()=>setOpen(!open)} aria-expanded={open} aria-controls="navigation">{open?'Cerrar':'Menú'}</button><nav id="navigation" className={open?'nav open':'nav'} aria-label="Principal">{[['/servicios','Servicios'],['/proyectos','Proyectos'],['/#nosotros','Nosotros'],['/contacto','Contacto']].map(([href,text])=><Link key={href} href={href} onClick={()=>setOpen(false)}>{text}</Link>)}<Link className="nav-cta" href="/contacto" onClick={()=>setOpen(false)}>Solicitar presupuesto ↗</Link></nav></header>}

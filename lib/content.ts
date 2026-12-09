@@ -1,0 +1,8 @@
+export const services = [
+ {slug:'construccion',name:'Construcción',description:'Ejecución de obras residenciales y comerciales, desde la planificación hasta los acabados.',detail:'Coordinación de etapas constructivas, materiales y trabajos de obra según el alcance acordado.'},
+ {slug:'remodelacion',name:'Remodelaciones',description:'Transformación de espacios existentes con atención a su funcionalidad y sus acabados.',detail:'Evaluación de las condiciones existentes y definición de las intervenciones requeridas.'},
+ {slug:'mantenimiento',name:'Mantenimiento',description:'Trabajos preventivos y correctivos para conservar espacios e instalaciones.',detail:'Revisión de necesidades, definición de prioridades y ejecución de trabajos acordados.'},
+ {slug:'instalaciones',name:'Electricidad y plomería',description:'Instalaciones y adecuaciones eléctricas y sanitarias según las necesidades del inmueble.',detail:'Evaluación del alcance de las instalaciones, reparación y adecuación de sistemas.'},
+ {slug:'impermeabilizacion',name:'Impermeabilización',description:'Soluciones para proteger superficies y controlar filtraciones.',detail:'Evaluación de superficies, preparación y selección de sistemas de protección adecuados.'},
+ {slug:'acabados',name:'Pintura y acabados',description:'Revestimientos, pintura y terminaciones para interiores y exteriores.',detail:'Preparación de superficies, elección de materiales y ejecución de terminaciones.'},
+] as const;

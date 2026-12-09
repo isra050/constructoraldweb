@@ -1,0 +1,2 @@
+import Link from 'next/link'; export const metadata={title:'Proyectos'};
+export default function Page(){return <section className="section light inner"><p className="eyebrow">PORTAFOLIO</p><h1>Proyectos.</h1><p className="lead">Esta sección se actualizará con obras documentadas de Constructora LD.</p><p>¿Tienes un proyecto en mente? Conversemos sobre lo que necesitas.</p><Link className="primary" href="/contacto">Consultar proyecto ↗</Link></section>}

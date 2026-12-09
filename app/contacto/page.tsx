@@ -1,0 +1,2 @@
+import Inquiry from '../../components/inquiry'; export const metadata={title:'Contacto y presupuestos'};
+export default async function Page({searchParams}:{searchParams:Promise<{servicio?:string}>}){const {servicio}=await searchParams;return <section className="section light inner"><p className="eyebrow">CONTACTO</p><h1>Hablemos.</h1><p className="lead">Cuéntanos qué necesitas para preparar una solicitud de presupuesto.</p><Inquiry initial={servicio||''}/></section>}

@@ -1,0 +1,3 @@
+import Link from 'next/link'; import {services} from '../../lib/content';
+export const metadata={title:'Servicios'};
+export default function Page(){return <section className="section light inner"><p className="eyebrow">ESPECIALIDADES</p><h1>Servicios.</h1><div className="service-list">{services.map((s,i)=><Link key={s.slug} href={'/servicios/'+s.slug}><span className="index">0{i+1}</span><h3>{s.name}</h3><p>{s.description}</p><span>↗</span></Link>)}</div></section>}

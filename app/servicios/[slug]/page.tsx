@@ -1,0 +1,4 @@
+import {notFound} from 'next/navigation'; import Link from 'next/link'; import {services} from '../../../lib/content';
+export function generateStaticParams(){return services.map(s=>({slug:s.slug}))}
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}){const {slug}=await params;return {title:services.find(s=>s.slug===slug)?.name||'Servicio'}}
+export default async function Page({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const s=services.find(s=>s.slug===slug);if(!s)notFound();return <section className="section light inner"><Link className="text-link" href="/servicios">← Todos los servicios</Link><p className="eyebrow">CONSTRUCTORA LD</p><h1>{s.name}.</h1><p className="lead">{s.description}</p><p>{s.detail}</p><Link className="primary" href={'/contacto?servicio='+s.slug}>Consultar presupuesto ↗</Link></section>}
