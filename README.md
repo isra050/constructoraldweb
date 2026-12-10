@@ -23,3 +23,6 @@ npm run dev
 - Datos corporativos transcritos de factura aportada: razón social, RIF, ciudad, correo y teléfono. Confirmar vigencia ante SENIAT y autorización de publicación, en especial dirección fiscal completa y si el número admite WhatsApp. No publicar facturas, números de control, datos del cliente ni importes.
 - Caso comercial anonimizado hasta confirmar autorización para mencionar clientes o marcas; no se atribuye la factura a El Tijerazo. Confirmar disponibilidad de remodelaciones, mantenimiento, instalaciones e impermeabilización; se marcan como sujetas a consulta y quedan noindex hasta validación.
 - Aviso legal y política de privacidad: borradores operativos que debe aprobar la empresa con asesor jurídico venezolano. Validar permisos, obligaciones fiscales, tratamiento y retención de datos, uso de correo y proveedores. No hay venta ni cobro en línea. No añadir trackers sin revisar privacidad.
+
+## Dominio definitivo
+URL canónica: https://constructorald.com. www redirige al dominio raíz mediante Vercel. Los siete servicios han sido confirmados por el usuario como reales y autorizados; se habilita su indexación en producción. Mantener las previews fuera del índice. Verificar DNS y HTTPS antes de enviar https://constructorald.com/sitemap.xml a Search Console.

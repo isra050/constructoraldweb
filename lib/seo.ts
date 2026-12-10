@@ -1,9 +1,9 @@
 import type {Metadata} from 'next';
-import {services,isConfirmedService} from './content';
+import {services} from './content';
 import {company,contactEmail} from './company';
 
 export const siteName='Constructora LD C.A.';
-export const siteUrl=(process.env.NEXT_PUBLIC_SITE_URL||'https://constructoraldweb.vercel.app').replace(/\/+$/,'');
+export const siteUrl=(process.env.NEXT_PUBLIC_SITE_URL||'https://constructorald.com').replace(/\/+$/,'');
 export const indexable=process.env.VERCEL_ENV==='production'||(!process.env.VERCEL_ENV&&process.env.SITE_ALLOW_INDEXING==='true');
 export const socialImage='/brand/lockup-original.webp';
 export const homeDescription='Constructora LD C.A. realiza trabajos de construcción, revestimientos y acabados desde Maracaibo, Zulia. Conoce nuestros servicios y solicita un presupuesto.';
@@ -29,13 +29,13 @@ const serviceDescriptions:Record<string,string>={
 };
 export function absoluteUrl(path:string){return new URL(path,siteUrl+'/').toString()}
 export function pageMetadata(path:keyof typeof pages):Metadata {const p=pages[path];return buildMetadata(path,p.title,p.description)}
-export function serviceMetadata(slug:string):Metadata {const s=services.find(s=>s.slug===slug);if(!s)return {title:'Servicio no encontrado',robots:{index:false,follow:false}};const m=buildMetadata('/servicios/'+slug,s.name+' | Constructora LD C.A.',serviceDescriptions[slug]||s.description);return isConfirmedService(slug)?m:{...m,robots:{index:false,follow:true}}}
+export function serviceMetadata(slug:string):Metadata {const s=services.find(s=>s.slug===slug);if(!s)return {title:'Servicio no encontrado',robots:{index:false,follow:false}};const m=buildMetadata('/servicios/'+slug,s.name+' | Constructora LD C.A.',serviceDescriptions[slug]||s.description);return m}
 function buildMetadata(path:string,title:string,description:string):Metadata {return {
  title:{absolute:title},description,alternates:{canonical:absoluteUrl(path)},robots:{index:indexable,follow:true},
  openGraph:{type:'website',locale:'es_VE',siteName,title,description,url:absoluteUrl(path),images:[{url:absoluteUrl(socialImage),alt:siteName}]},
  twitter:{card:'summary_large_image',title,description,images:[absoluteUrl(socialImage)]}
 }}
-export const allPaths=[...Object.keys(pages),...services.filter(s=>isConfirmedService(s.slug)).map(s=>'/servicios/'+s.slug)];
+export const allPaths=[...Object.keys(pages),...services.map(s=>'/servicios/'+s.slug)];
 export const organizationId=absoluteUrl('/#organization');
 export const organizationSchema={'@context':'https://schema.org','@type':'Organization','@id':organizationId,name:siteName,legalName:company.legalName,taxID:company.rif,telephone:company.phone,email:contactEmail,address:{'@type':'PostalAddress',addressLocality:company.city,addressRegion:company.region,addressCountry:'VE'},url:absoluteUrl('/'),logo:absoluteUrl('/brand/lockup-original.webp'),description:homeDescription};
 export const websiteSchema={'@context':'https://schema.org','@type':'WebSite','@id':absoluteUrl('/#website'),url:absoluteUrl('/'),name:siteName,inLanguage:'es',publisher:{'@id':organizationId}};

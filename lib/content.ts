@@ -9,5 +9,5 @@ export const services = [
 ] as const;
 export const steps=[{name:'Diagnóstico',description:'Conocer la necesidad, las condiciones del inmueble y los objetivos de la intervención.'},{name:'Propuesta',description:'Definir el alcance, las partidas, los materiales y las condiciones comerciales.'},{name:'Planificación',description:'Organizar las actividades, prioridades y condiciones de acceso al espacio.'},{name:'Ejecución y entrega',description:'Coordinar los trabajos acordados y revisar las terminaciones con el cliente.'}] as const;
 export const experience={client:'Local comercial',location:'Maracaibo, Zulia',scope:'Remates, pintura, texturizado y aplicación de pasta',description:'Experiencia en trabajos de acabados para un local comercial en Maracaibo: remates, pintura, texturizado y preparación de superficies.'};
-export const confirmedServices=['construccion','revestimientos','acabados'] as const;
+export const confirmedServices=services.map(s=>s.slug);
 export function isConfirmedService(slug:string){return confirmedServices.some(item=>item===slug)}
