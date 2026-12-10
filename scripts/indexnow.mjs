@@ -14,8 +14,12 @@ for(let i=0;i<60;i++){
   await sleep(10000);
 }
 if(!ready)throw Error('Expected commit not confirmed on production; no submission made.');
-const k=await get(keyLocation);
-if(!k.ok||(await k.text()).trim()!==key)throw Error('IndexNow verification file unavailable');
+let verified=false;
+for(let i=0;i<18;i++){
+  try{const k=await get(keyLocation);if(k.ok&&(await k.text()).trim()===key){verified=true;break;}}catch{}
+  await sleep(10000);
+}
+if(!verified)throw Error('IndexNow verification file unavailable after retrying');
 const sitemap=await get(origin+'/sitemap.xml');
 if(!sitemap.ok)throw Error('Sitemap unavailable');
 const urls=[...new Set([...((await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g))].map(m=>m[1]).filter(u=>{try{return new URL(u).origin===origin}catch{return false}}))];
