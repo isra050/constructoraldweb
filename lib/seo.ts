@@ -6,7 +6,7 @@ export const siteName=company.brand;
 export const alternateSiteName='Constructora LD';
 export const siteUrl=(process.env.NEXT_PUBLIC_SITE_URL||'https://constructorald.com').replace(/\/+$/,'');
 export const indexable=process.env.VERCEL_ENV==='production'||(!process.env.VERCEL_ENV&&process.env.SITE_ALLOW_INDEXING==='true');
-export const socialImage='/brand/lockup-original.webp';
+export const socialImage='/social/constructora-ld-v1.jpg';
 export const homeDescription='Constructora LD C.A., empresa venezolana de construcción en Maracaibo, Zulia. Obras, revestimientos, remodelaciones y acabados para espacios comerciales y residenciales.';
 
 export const pages={
@@ -32,10 +32,15 @@ const serviceDescriptions:Record<string,string>={
 export function absoluteUrl(path:string){return new URL(path,siteUrl+'/').toString()}
 export function pageMetadata(path:keyof typeof pages):Metadata {const p=pages[path];return buildMetadata(path,p.title,p.description)}
 export function serviceMetadata(slug:string):Metadata {const s=services.find(s=>s.slug===slug);if(!s)return {title:'Servicio no encontrado',robots:{index:false,follow:false}};const m=buildMetadata('/servicios/'+slug,s.name+' en Maracaibo | Constructora LD',serviceDescriptions[slug]||s.description);return m}
-function buildMetadata(path:string,title:string,description:string):Metadata {return {
+function buildMetadata(path:string,title:string,description:string):Metadata {
+ const project=path==='/proyectos/el-tijerazo-sambil';
+ const image=project?'/social/el-tijerazo-v1.jpg':socialImage;
+ const socialTitle=path==='/'?'Constructora LD C.A. | Maracaibo, Venezuela':title;
+ const socialDescription=path==='/'?'Construcción, revestimientos, remodelaciones y acabados en Maracaibo. Conoce nuestros servicios y proyectos.':description;
+ return {
  title:{absolute:title},description,alternates:{canonical:absoluteUrl(path)},robots:{index:indexable,follow:true},
- openGraph:{type:'website',locale:'es_VE',siteName,title,description,url:absoluteUrl(path),images:[{url:absoluteUrl(socialImage),alt:siteName}]},
- twitter:{card:'summary_large_image',title,description,images:[absoluteUrl(socialImage)]}
+ openGraph:{type:'website',locale:'es_VE',siteName,title:socialTitle,description:socialDescription,url:absoluteUrl(path),images:[{url:absoluteUrl(image),secureUrl:absoluteUrl(image),width:1200,height:630,type:'image/jpeg',alt:project?'El Tijerazo, Sambil Maracaibo — registro de obra':siteName+' — Maracaibo, Venezuela'}]},
+ twitter:{card:'summary_large_image',title:socialTitle,description:socialDescription,images:[absoluteUrl(image)]}
 }}
 export const allPaths=[...Object.keys(pages),...services.map(s=>'/servicios/'+s.slug)];
 export const organizationId=absoluteUrl('/#organization');

@@ -38,3 +38,6 @@ La clave pública se aloja en la raíz. GitHub Actions ejecuta scripts/indexnow.
 
 ## Portafolio y contenido corporativo
 El usuario confirmó que las cinco fotografías pertenecen a los trabajos de construcción y revestimientos en El Tijerazo, Sambil Maracaibo. Referencia nominativa descriptiva; no implica patrocinio ni se usa el logo del establecimiento. No se atribuyen importes, fechas, medidas o partidas de una factura a este proyecto. Se conserva el registro de obra en ejecución. Nueva ficha /proyectos/el-tijerazo-sambil incluida en sitemap y analytics. Las siete fichas de servicio incluyen información propia, aplicaciones y preguntas frecuentes.
+
+## Vista previa al compartir
+Imágenes JPEG de 1200 × 630 generadas estáticamente en /social/constructora-ld-v1.jpg y /social/el-tijerazo-v1.jpg con el logotipo propio y una fotografía real del proyecto, respectivamente. Open Graph y Twitter Cards incluyen URL HTTPS absoluta, tamaño y tipo. No se modifican las URL canónicas ni el sitemap. Cambiar el sufijo de versión al actualizar una portada. En la ficha del proyecto se enlaza al Instagram que figura en el directorio oficial de Sambil Maracaibo y a la propia ficha de Sambil; el uso de un logo de terceros queda pendiente de autorización.
