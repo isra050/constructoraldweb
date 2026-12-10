@@ -13,3 +13,8 @@ npm run dev
 - Confirmar datos legales, contacto, cobertura y política de privacidad. Configurar NEXT_PUBLIC_WHATSAPP y/o NEXT_PUBLIC_CONTACT_EMAIL a partir de .env.example. Si no se configuran, el formulario descarga una solicitud sin enviarla.
 - Paleta propuesta: #0C2C43, #07547D, #E4B52E, #17191C, #F2F1ED. Tipografía de sistema para evitar descargas adicionales; no se modificó el logo original.
 - No publicar hasta validar compilación, visuales y contenido.
+
+## SEO
+- Cada página y ficha tiene título, descripción, canonical, Open Graph y Twitter Cards propios. Sitemap generado con las 13 rutas públicas. Robots permite rastrear las páginas; las previews reciben noindex y no publican URLs de prueba en el sitemap.
+- Datos estructurados Organization, WebSite, BreadcrumbList y Service (construcción y revestimientos confirmados). No se inventan ubicación, teléfono, reseñas ni área de cobertura.
+- URL canónica inicial: https://constructoraldweb.vercel.app (dominio verificado en Vercel). Al conectar dominio propio, configurar NEXT_PUBLIC_SITE_URL en producción y volver a desplegar. Configurar GOOGLE_SITE_VERIFICATION con el token de Search Console y enviar sitemap.xml. Revisar indexación y resultados; no se garantiza posición.

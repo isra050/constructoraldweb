@@ -1,0 +1,39 @@
+import type {Metadata} from 'next';
+import {services} from './content';
+
+export const siteName='Constructora LD C.A.';
+export const siteUrl=(process.env.NEXT_PUBLIC_SITE_URL||'https://constructoraldweb.vercel.app').replace(/\/+$/,'');
+export const indexable=process.env.VERCEL_ENV==='production'||(!process.env.VERCEL_ENV&&process.env.SITE_ALLOW_INDEXING==='true');
+export const socialImage='/brand/lockup-original.webp';
+export const homeDescription='Constructora LD C.A. realiza trabajos de construcción, revestimientos y adecuación de espacios comerciales y residenciales. Conoce nuestros servicios y solicita un presupuesto.';
+
+export const pages={
+  '/':{title:'Constructora LD C.A. | Construcción y revestimientos',description:homeDescription,label:'Inicio'},
+  '/nosotros':{title:'Empresa constructora | Constructora LD C.A.',description:'Conoce el perfil empresarial de Constructora LD C.A., su experiencia en construcción y revestimientos y su enfoque de trabajo.',label:'Nosotros'},
+  '/servicios':{title:'Servicios de construcción y revestimientos | Constructora LD C.A.',description:'Explora las especialidades de Constructora LD C.A.: construcción, revestimientos, remodelaciones y soluciones para la adecuación de espacios.',label:'Servicios'},
+  '/proyectos':{title:'Experiencia en obras comerciales | Constructora LD C.A.',description:'Conoce la experiencia de Constructora LD C.A. en trabajos de construcción y revestimientos para El Tijerazo en Sambil.',label:'Experiencia'},
+  '/metodologia':{title:'Metodología de construcción y ejecución de obra | Constructora LD C.A.',description:'Conoce las etapas de diagnóstico, propuesta, planificación y ejecución de obra de Constructora LD C.A. y cómo preparar tu solicitud.',label:'Metodología'},
+  '/contacto':{title:'Solicitar presupuesto de construcción | Constructora LD C.A.',description:'Consulta el alcance de tus trabajos de construcción, revestimientos o adecuación de espacios y prepara tu solicitud de presupuesto con Constructora LD C.A.',label:'Contacto'}
+} as const;
+const serviceDescriptions:Record<string,string>={
+ construccion:'Consulta trabajos de construcción y adecuación de espacios comerciales y residenciales. Conoce las actividades y solicita una propuesta con Constructora LD C.A.',
+ revestimientos:'Consulta la instalación y renovación de revestimientos en interiores y exteriores, preparación de superficies y terminaciones con Constructora LD C.A.',
+ remodelacion:'Conoce soluciones de remodelación y adecuación de espacios existentes, planificación de intervenciones y acabados con Constructora LD C.A.',
+ mantenimiento:'Consulta necesidades de mantenimiento preventivo y correctivo para espacios e instalaciones con Constructora LD C.A.',
+ instalaciones:'Consulta trabajos de adecuación eléctrica y sanitaria, evaluación de instalaciones y alcance de intervención con Constructora LD C.A.',
+ impermeabilizacion:'Conoce soluciones de impermeabilización, evaluación de humedad y preparación de superficies con Constructora LD C.A.',
+ acabados:'Consulta trabajos de pintura, preparación de superficies y acabados interiores y exteriores con Constructora LD C.A.'
+};
+export function absoluteUrl(path:string){return new URL(path,siteUrl+'/').toString()}
+export function pageMetadata(path:keyof typeof pages):Metadata {const p=pages[path];return buildMetadata(path,p.title,p.description)}
+export function serviceMetadata(slug:string):Metadata {const s=services.find(s=>s.slug===slug);if(!s)return {title:'Servicio no encontrado',robots:{index:false,follow:false}};return buildMetadata('/servicios/'+slug,s.name+' | Constructora LD C.A.',serviceDescriptions[slug]||s.description)}
+function buildMetadata(path:string,title:string,description:string):Metadata {return {
+ title:{absolute:title},description,alternates:{canonical:absoluteUrl(path)},robots:{index:indexable,follow:true},
+ openGraph:{type:'website',locale:'es_VE',siteName,title,description,url:absoluteUrl(path),images:[{url:absoluteUrl(socialImage),alt:siteName}]},
+ twitter:{card:'summary_large_image',title,description,images:[absoluteUrl(socialImage)]}
+}}
+export const allPaths=[...Object.keys(pages),...services.map(s=>'/servicios/'+s.slug)];
+export const organizationId=absoluteUrl('/#organization');
+export const organizationSchema={'@context':'https://schema.org','@type':'Organization','@id':organizationId,name:siteName,url:absoluteUrl('/'),logo:absoluteUrl('/brand/lockup-original.webp'),description:homeDescription};
+export const websiteSchema={'@context':'https://schema.org','@type':'WebSite','@id':absoluteUrl('/#website'),url:absoluteUrl('/'),name:siteName,inLanguage:'es',publisher:{'@id':organizationId}};
+export function breadcrumbSchema(items:{name:string,path:string}[]){return {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{name:'Inicio',path:'/'},...items].map((item,i)=>({'@type':'ListItem',position:i+1,name:item.name,item:absoluteUrl(item.path)}))}}
