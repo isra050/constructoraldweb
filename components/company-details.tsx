@@ -1,0 +1,2 @@
+import {company,contactEmail} from '../lib/company';
+export function CompanyDetails(){return <dl className="company-details"><div><dt>Razón social</dt><dd>{company.legalName}</dd></div><div><dt>RIF</dt><dd>{company.rif}</dd></div><div><dt>Domicilio fiscal</dt><dd>{company.city}, estado {company.region}, {company.country}</dd></div><div><dt>Teléfono</dt><dd><a href={'tel:'+company.phone}>{company.phoneLabel}</a></dd></div><div><dt>Correo electrónico</dt><dd><a href={'mailto:'+contactEmail}>{contactEmail}</a></dd></div></dl>}

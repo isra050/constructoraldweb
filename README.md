@@ -18,3 +18,8 @@ npm run dev
 - Cada página y ficha tiene título, descripción, canonical, Open Graph y Twitter Cards propios. Sitemap generado con las 13 rutas públicas. Robots permite rastrear las páginas; las previews reciben noindex y no publican URLs de prueba en el sitemap.
 - Datos estructurados Organization, WebSite, BreadcrumbList y Service (construcción y revestimientos confirmados). No se inventan ubicación, teléfono, reseñas ni área de cobertura.
 - URL canónica inicial: https://constructoraldweb.vercel.app (dominio verificado en Vercel). Al conectar dominio propio, configurar NEXT_PUBLIC_SITE_URL en producción y volver a desplegar. Configurar GOOGLE_SITE_VERIFICATION con el token de Search Console y enviar sitemap.xml. Revisar indexación y resultados; no se garantiza posición.
+
+## Revisión legal antes del lanzamiento definitivo
+- Datos corporativos transcritos de factura aportada: razón social, RIF, ciudad, correo y teléfono. Confirmar vigencia ante SENIAT y autorización de publicación, en especial dirección fiscal completa y si el número admite WhatsApp. No publicar facturas, números de control, datos del cliente ni importes.
+- Caso comercial anonimizado hasta confirmar autorización para mencionar clientes o marcas; no se atribuye la factura a El Tijerazo. Confirmar disponibilidad de remodelaciones, mantenimiento, instalaciones e impermeabilización; se marcan como sujetas a consulta y quedan noindex hasta validación.
+- Aviso legal y política de privacidad: borradores operativos que debe aprobar la empresa con asesor jurídico venezolano. Validar permisos, obligaciones fiscales, tratamiento y retención de datos, uso de correo y proveedores. No hay venta ni cobro en línea. No añadir trackers sin revisar privacidad.
