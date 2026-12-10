@@ -4,7 +4,7 @@ import {usePathname} from 'next/navigation';
 import Link from 'next/link';
 import {analyticsWindow,measurementId,readChoice,saveChoice,stopAnalytics,trackContact,clearAnalyticsCookies,type Choice} from '../lib/analytics';
 
-const paths=new Set(['/','/nosotros','/servicios','/proyectos','/metodologia','/contacto','/aviso-legal','/privacidad','/servicios/construccion','/servicios/revestimientos','/servicios/remodelacion','/servicios/mantenimiento','/servicios/instalaciones','/servicios/impermeabilizacion','/servicios/acabados']);
+const paths=new Set(['/','/nosotros','/servicios','/proyectos','/proyectos/el-tijerazo-sambil','/metodologia','/contacto','/aviso-legal','/privacidad','/servicios/construccion','/servicios/revestimientos','/servicios/remodelacion','/servicios/mantenimiento','/servicios/instalaciones','/servicios/impermeabilizacion','/servicios/acabados']);
 const origin='https://constructorald.com';
 const allowed=(path:string)=>paths.has(path)?path:'/pagina-no-encontrada';
 function safeReferrer(){try{const ref=new URL(document.referrer);return ref.origin===origin?origin+allowed(ref.pathname):ref.origin+'/';}catch{return '';}}

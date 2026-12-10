@@ -1,5 +1,6 @@
 import {pageMetadata,breadcrumbSchema} from '../../lib/seo';
 import {JsonLd} from '../../components/json-ld';
 import {ServiceGrid,PageIntro,ContactBand} from '../../components/sections';
+import Link from 'next/link';
 export const metadata=pageMetadata('/servicios');
-export default function Page(){return <><JsonLd data={breadcrumbSchema([{name:'Servicios',path:'/servicios'}])}/><PageIntro index="SERVICIOS" title="Servicios de construcción y revestimientos." description="Conoce las áreas de trabajo y consulta las necesidades específicas de tu proyecto."/><section className="section light"><ServiceGrid/></section><ContactBand/></>}
+export default function Page(){return <><JsonLd data={breadcrumbSchema([{name:'Servicios',path:'/servicios'}])}/><PageIntro index="Servicios" title="Servicios de construcción y revestimientos" description="Siete especialidades para construir, renovar y conservar espacios comerciales y residenciales en Maracaibo."/><section className="section light"><h2 className="section-title">Nuestras especialidades</h2><ServiceGrid/></section><section className="section content-tint editorial-pair"><h2>Intervenciones coordinadas</h2><div className="prose"><p>Una obra puede requerir construcción, instalaciones y acabados dentro de un mismo alcance. Consulta cada especialidad para conocer sus aplicaciones o descríbenos el proyecto completo para evaluar los trabajos necesarios.</p><Link className="text-link" href="/metodologia">Cómo organizamos una obra ↗</Link></div></section><ContactBand/></>}

@@ -35,3 +35,6 @@ ID G-25EKGMK08T. Solo se carga gtag.js en constructorald.com con consentimiento 
 
 ## IndexNow
 La clave pública se aloja en la raíz. GitHub Actions ejecuta scripts/indexnow.mjs al actualizar main y espera la confirmación del commit en producción mediante /api/site-release. La primera ejecución envía las URLs del sitemap; las posteriores comparan cambios con la última ejecución exitosa y notifican contenido afectado. No envía previews ni requiere credenciales de Vercel o Bing. El estado se revisa en Actions e IndexNow de Bing. HTTP 200/202 confirma recepción (202: validación pendiente), no garantiza indexación. El endpoint de versión expone solo una huella del commit, no datos privados. No se notifica Google mediante este protocolo.
+
+## Portafolio y contenido corporativo
+El usuario confirmó que las cinco fotografías pertenecen a los trabajos de construcción y revestimientos en El Tijerazo, Sambil Maracaibo. Referencia nominativa descriptiva; no implica patrocinio ni se usa el logo del establecimiento. No se atribuyen importes, fechas, medidas o partidas de una factura a este proyecto. Se conserva el registro de obra en ejecución. Nueva ficha /proyectos/el-tijerazo-sambil incluida en sitemap y analytics. Las siete fichas de servicio incluyen información propia, aplicaciones y preguntas frecuentes.
