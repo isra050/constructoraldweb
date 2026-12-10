@@ -2,20 +2,21 @@ import type {Metadata} from 'next';
 import {services} from './content';
 import {company,contactEmail} from './company';
 
-export const siteName='Constructora LD C.A.';
+export const siteName=company.brand;
+export const alternateSiteName='Constructora LD';
 export const siteUrl=(process.env.NEXT_PUBLIC_SITE_URL||'https://constructorald.com').replace(/\/+$/,'');
 export const indexable=process.env.VERCEL_ENV==='production'||(!process.env.VERCEL_ENV&&process.env.SITE_ALLOW_INDEXING==='true');
 export const socialImage='/brand/lockup-original.webp';
-export const homeDescription='Constructora LD C.A. realiza trabajos de construcción, revestimientos y acabados desde Maracaibo, Zulia. Conoce nuestros servicios y solicita un presupuesto.';
+export const homeDescription='Constructora LD C.A., empresa venezolana de construcción en Maracaibo, Zulia. Obras, revestimientos, remodelaciones y acabados para espacios comerciales y residenciales.';
 
 export const pages={
-  '/':{title:'Constructora LD C.A. | Construcción en Maracaibo',description:homeDescription,label:'Inicio'},
-  '/nosotros':{title:'Empresa constructora | Constructora LD C.A.',description:'Conoce el perfil empresarial de Constructora LD C.A., su experiencia en construcción y revestimientos y su enfoque de trabajo.',label:'Nosotros'},
-  '/servicios':{title:'Servicios de construcción y revestimientos | Constructora LD C.A.',description:'Explora las especialidades de Constructora LD C.A.: construcción, revestimientos, remodelaciones y soluciones para la adecuación de espacios.',label:'Servicios'},
+  '/':{title:'Constructora LD C.A. | Constructora en Maracaibo, Venezuela',description:homeDescription,label:'Inicio'},
+  '/nosotros':{title:'Nosotros | Constructora LD C.A. de Maracaibo',description:'Conoce el perfil empresarial de Constructora LD C.A., su experiencia en construcción y revestimientos y su enfoque de trabajo.',label:'Nosotros'},
+  '/servicios':{title:'Servicios de construcción en Maracaibo | Constructora LD',description:'Explora las especialidades de Constructora LD C.A.: construcción, revestimientos, remodelaciones y soluciones para la adecuación de espacios.',label:'Servicios'},
   '/proyectos':{title:'Proyectos de construcción | Constructora LD C.A.',description:'Portafolio de obras de Constructora LD en Maracaibo, incluyendo trabajos de construcción y revestimientos en El Tijerazo, Sambil.',label:'Proyectos'},
   '/proyectos/el-tijerazo-sambil':{title:'El Tijerazo, Sambil Maracaibo | Constructora LD',description:'Registro fotográfico de trabajos de construcción y revestimientos de Constructora LD en el local comercial El Tijerazo, Sambil Maracaibo.',label:'El Tijerazo'},
   '/metodologia':{title:'Metodología de construcción y ejecución de obra | Constructora LD C.A.',description:'Conoce las etapas de diagnóstico, propuesta, planificación y ejecución de obra de Constructora LD C.A. y cómo preparar tu solicitud.',label:'Metodología'},
-  '/contacto':{title:'Solicitar presupuesto de construcción | Constructora LD C.A.',description:'Consulta el alcance de tus trabajos de construcción, revestimientos o adecuación de espacios y prepara tu solicitud de presupuesto con Constructora LD C.A.',label:'Contacto'},
+  '/contacto':{title:'Presupuestos de construcción en Maracaibo | Constructora LD',description:'Consulta el alcance de tus trabajos de construcción, revestimientos o adecuación de espacios y prepara tu solicitud de presupuesto con Constructora LD C.A.',label:'Contacto'},
   '/aviso-legal':{title:'Aviso legal | Constructora LD C.A.',description:'Identificación empresarial y condiciones de uso del sitio de Constructora LD.',label:'Aviso legal'},
   '/privacidad':{title:'Política de privacidad | Constructora LD C.A.',description:'Información sobre el tratamiento de datos y el formulario de contacto.',label:'Privacidad'}
 } as const;
@@ -30,7 +31,7 @@ const serviceDescriptions:Record<string,string>={
 };
 export function absoluteUrl(path:string){return new URL(path,siteUrl+'/').toString()}
 export function pageMetadata(path:keyof typeof pages):Metadata {const p=pages[path];return buildMetadata(path,p.title,p.description)}
-export function serviceMetadata(slug:string):Metadata {const s=services.find(s=>s.slug===slug);if(!s)return {title:'Servicio no encontrado',robots:{index:false,follow:false}};const m=buildMetadata('/servicios/'+slug,s.name+' | Constructora LD C.A.',serviceDescriptions[slug]||s.description);return m}
+export function serviceMetadata(slug:string):Metadata {const s=services.find(s=>s.slug===slug);if(!s)return {title:'Servicio no encontrado',robots:{index:false,follow:false}};const m=buildMetadata('/servicios/'+slug,s.name+' en Maracaibo | Constructora LD',serviceDescriptions[slug]||s.description);return m}
 function buildMetadata(path:string,title:string,description:string):Metadata {return {
  title:{absolute:title},description,alternates:{canonical:absoluteUrl(path)},robots:{index:indexable,follow:true},
  openGraph:{type:'website',locale:'es_VE',siteName,title,description,url:absoluteUrl(path),images:[{url:absoluteUrl(socialImage),alt:siteName}]},
@@ -38,6 +39,6 @@ function buildMetadata(path:string,title:string,description:string):Metadata {re
 }}
 export const allPaths=[...Object.keys(pages),...services.map(s=>'/servicios/'+s.slug)];
 export const organizationId=absoluteUrl('/#organization');
-export const organizationSchema={'@context':'https://schema.org','@type':'Organization','@id':organizationId,name:siteName,legalName:company.legalName,taxID:company.rif,telephone:company.phone,email:contactEmail,address:{'@type':'PostalAddress',addressLocality:company.city,addressRegion:company.region,addressCountry:'VE'},url:absoluteUrl('/'),logo:absoluteUrl('/brand/lockup-original.webp'),description:homeDescription};
-export const websiteSchema={'@context':'https://schema.org','@type':'WebSite','@id':absoluteUrl('/#website'),url:absoluteUrl('/'),name:siteName,inLanguage:'es',publisher:{'@id':organizationId}};
+export const organizationSchema={'@context':'https://schema.org','@type':'Organization','@id':organizationId,name:siteName,alternateName:alternateSiteName,legalName:company.legalName,taxID:company.rif,telephone:company.phone,email:contactEmail,address:{'@type':'PostalAddress',addressLocality:company.city,addressRegion:company.region,addressCountry:'VE'},areaServed:{'@type':'City',name:company.city,containedInPlace:{'@type':'AdministrativeArea',name:company.region,containedInPlace:{'@type':'Country',name:company.country}}},url:absoluteUrl('/'),logo:absoluteUrl('/brand/lockup-original.webp'),description:homeDescription};
+export const websiteSchema={'@context':'https://schema.org','@type':'WebSite','@id':absoluteUrl('/#website'),url:absoluteUrl('/'),name:siteName,alternateName:alternateSiteName,inLanguage:'es-VE',publisher:{'@id':organizationId}};
 export function breadcrumbSchema(items:{name:string,path:string}[]){return {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{name:'Inicio',path:'/'},...items].map((item,i)=>({'@type':'ListItem',position:i+1,name:item.name,item:absoluteUrl(item.path)}))}}
