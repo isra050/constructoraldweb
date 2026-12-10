@@ -26,3 +26,6 @@ npm run dev
 
 ## Dominio definitivo
 URL canónica: https://constructorald.com. www redirige al dominio raíz mediante Vercel. Los siete servicios han sido confirmados por el usuario como reales y autorizados; se habilita su indexación en producción. Mantener las previews fuera del índice. Verificar DNS y HTTPS antes de enviar https://constructorald.com/sitemap.xml a Search Console.
+
+## Portafolio fotográfico
+El sitio incorpora automáticamente los cinco archivos WebP de la obra comercial al estar presentes en public/images. Son fotogramas del vídeo suministrado por el usuario, conservando la proporción 368 × 656. No se identifica el cliente ni se presenta como obra finalizada. El inicio muestra dos fotografías y la página /proyectos una galería ampliable. Si faltan los archivos, el sitio mantiene la ilustración y evita enlaces rotos. No cambiar sitemap ni URL de proyectos.
