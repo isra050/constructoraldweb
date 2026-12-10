@@ -64,3 +64,6 @@ body{font-family:Arial,Helvetica,sans-serif} .header{background:var(--paper);col
 .analytics-consent{bottom:max(10px,env(safe-area-inset-bottom));width:calc(100% - 20px);padding:13px 15px;gap:12px;max-height:45dvh;overflow:auto;align-items:stretch;flex-direction:column}.analytics-consent .kicker{font-size:10px}.analytics-consent h2{font-size:19px;line-height:1.15;margin:4px 0}.analytics-consent p:not(.kicker){font-size:13px;line-height:1.45}.analytics-actions{max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.analytics-actions button{font-size:13px;padding:10px 8px;min-height:44px;white-space:normal}.analytics-actions .analytics-close{grid-column:1/-1;min-height:32px}
 }
 @media(max-width:360px){.corporate-intro h1{font-size:28px}.corporate-service-list a{grid-template-columns:39px minmax(0,1fr) 12px;gap:8px}.corporate-service-list svg{width:39px}.corporate-service-list h3{font-size:18px}.portal-nav>a{padding-inline:8px}.portal-nav h2{font-size:17px}.analytics-consent{max-height:55dvh}.footer-bottom nav{flex-wrap:wrap}}
+
+/* Keep the light consent panel independent of the dark footer typography. */
+.footer .analytics-consent p,.analytics-consent p{color:#0c2c43}.footer .analytics-consent .kicker,.analytics-consent .kicker{color:#07547d}.analytics-consent a{color:#07547d}
