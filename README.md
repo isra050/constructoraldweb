@@ -1,24 +1,15 @@
-# Constructora LD C.A. — sitio corporativo
-
-Proyecto Next.js App Router + TypeScript. Node 22+.
-
-## Instalación
-
-Añadir la carpeta public/ del ZIP original del proyecto antes de ejecutar la web: contiene las imágenes y máscaras exactas del logotipo. Los archivos binarios todavía no se han subido.
-
+# Constructora LD C.A. — sitio corporativo V2
+Next.js App Router + TypeScript. Node 22+. Recursos existentes en public/ conservados.
 ```sh
 npm install
-npm run dev
 npm run typecheck
 npm run build
+npm run dev
 ```
-
-Configurar .env.local a partir de .env.example. Sin número de WhatsApp o email el formulario descarga un archivo; no finge enviar datos. No hay backend ni almacenamiento de solicitudes.
-
-## Identidad y contenido
-- Las máscaras rasterizadas proceden del logo original; no redibujar el símbolo.
-- La imagen de portada es conceptual y no corresponde a una obra real.
-- Confirmar servicios, datos legales y contacto. No inventar obras ni testimonios.
-- Añadir políticas de privacidad antes de captar solicitudes.
-
-No publicar hasta completar los recursos gráficos y verificar compilación, contenido y contacto.
+## Revisión antes de publicar
+- Confirmar los servicios adicionales al alcance de construcción y revestimientos con la empresa.
+- Experiencia aportada: construcción y revestimiento para El Tijerazo en Sambil. Confirmar sede, autorización de mención pública y demás datos antes de publicación. No se incluyen fotos atribuidas a la obra.
+- La imagen arquitectónica es conceptual, no una obra de LD.
+- Confirmar datos legales, contacto, cobertura y política de privacidad. Configurar NEXT_PUBLIC_WHATSAPP y/o NEXT_PUBLIC_CONTACT_EMAIL a partir de .env.example. Si no se configuran, el formulario descarga una solicitud sin enviarla.
+- Paleta propuesta: #0C2C43, #07547D, #E4B52E, #17191C, #F2F1ED. Tipografía de sistema para evitar descargas adicionales; no se modificó el logo original.
+- No publicar hasta validar compilación, visuales y contenido.
