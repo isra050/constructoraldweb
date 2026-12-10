@@ -29,3 +29,6 @@ URL canónica: https://constructorald.com. www redirige al dominio raíz mediant
 
 ## Portafolio fotográfico
 El sitio incorpora automáticamente los cinco archivos WebP de la obra comercial al estar presentes en public/images. Son fotogramas del vídeo suministrado por el usuario, conservando la proporción 368 × 656. No se identifica el cliente ni se presenta como obra finalizada. El inicio muestra dos fotografías y la página /proyectos una galería ampliable. Si faltan los archivos, el sitio mantiene la ilustración y evita enlaces rotos. No cambiar sitemap ni URL de proyectos.
+
+## GA4 / medición opcional
+ID G-25EKGMK08T. Solo se carga gtag.js en constructorald.com con consentimiento afirmativo, no en previews. Eventos manuales page_view (sin query), contact_click y quote_prepare (solo canal). quote_prepare significa abrir una solicitud, no envío ni venta. Rechazar deshabilita y limpia cookies accesibles; la preferencia dura 180 días. En GA4 desactivar Medición mejorada para evitar duplicados y recogida automática innecesaria; mantener Google Signals, publicidad personalizada y recogida de datos proporcionados por usuarios desactivados. Verificar en tiempo real y en DevTools que rechazar no inicia llamadas a Google Analytics. La política de privacidad ha sido actualizada y requiere aprobación de la empresa.
